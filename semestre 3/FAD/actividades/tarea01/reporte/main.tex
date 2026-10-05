@@ -1,0 +1,179 @@
+\documentclass[twocolumn,10pt]{article}
+
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx} % Paquete indispensable para insertar imagenes
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, fit, backgrounds}
+\usepackage{geometry}
+\geometry{a4paper, margin=2cm}
+\usepackage{abstract}
+\usepackage{hyperref}
+
+% Estilos para diagramas
+\tikzstyle{proceso} = [rectangle, rounded corners, minimum width=2.5cm, minimum height=1cm, text centered, draw=black, fill=blue!10, text width=2.5cm, font=\footnotesize]
+\tikzstyle{decision} = [diamond, minimum width=2cm, minimum height=1cm, text centered, draw=black, fill=orange!10, font=\footnotesize, aspect=1.5]
+\tikzstyle{modulo} = [rectangle, minimum width=2.5cm, minimum height=0.8cm, text centered, draw=black, fill=green!10, font=\footnotesize]
+\tikzstyle{flecha} = [thick,->,>=stealth]
+
+
+
+\title{\textbf{Reporte IMRaD: Biblioteca de Estadística para Datos Agrupados y No Agrupados}}
+\author{Sinopsis de Implementación}
+\date{}
+
+\begin{document}
+
+% --- INICIO DE LA PORTADA ---
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    % Datos de la institución
+    {\Huge\bfseries Universidad de Guanajuato\par}
+    \vspace{1cm}
+    {\Large Ingenieria de datos e Inteligencia Artificial\par}
+    \vspace{2cm}
+    
+    % Datos de la materia
+    {\Large \textbf{Materia:} Fundamentos de Analisis de Datos\par}
+    \vspace{2cm}
+    
+    % Título del trabajo
+    {\huge\bfseries Reporte IMRaD: Biblioteca de Estadística para Datos Agrupados y No Agrupados\par}
+    \vspace{0.5cm}
+    {\Large Sinopsis de Implementación\par}
+    \vspace{3cm}
+    
+    % Datos del alumno y profesor
+    {\Large \textbf{Alumno:} Emmanuel Jaime Jiménez\par}
+    \vspace{0.3cm}
+    {\large \textbf{Matrícula / ID:} 149449\par}
+    \vspace{1.5cm}
+    
+    {\Large \textbf{Profesor:} Juan Jose Cardenas Cornejo\par}
+    \vspace{3cm}
+    
+    % Fecha
+    {\large \today\par} % \today inserta la fecha de compilación automáticamente
+    
+    \vfill
+\end{titlepage}
+% --- FIN DE LA PORTADA ---
+
+\maketitle
+
+\begin{abstract}
+Este documento resume la creación de un programa en Python para obtener cálculos estadísticos. El sistema procesa tanto datos agrupados (discretos) como no agrupados (continuos). Se describe la ubicación de los archivos, el método de ejecución principal y las diferencias en cómo cada enfoque utiliza las funciones del código. Finalmente, se evalúa cuándo conviene usar cada tipo de cálculo según la precisión y la rapidez.
+\end{abstract}
+
+\section{Introducción}
+Calcular estadísticas requiere organizar los pasos según el tipo de información disponible. Este proyecto consiste en un programa que calcula medidas de tendencia central, dispersión y forma. El código incluye dos formas de trabajo: una que agrupa los datos en intervalos y otra que usa los números exactos tal como se ingresan. El objetivo es revisar cómo funciona el programa principal, dónde se guardan los archivos y qué tan dependientes son las funciones entre sí en cada caso.
+
+\section{Metodología}
+
+\subsection{Estructura y Ubicación de Archivos}
+El proyecto se encuentra en la carpeta raíz \texttt{Modulos\_estadistica\_datos\_agrupados/}. Dentro de esta carpeta está el archivo principal de ejecución \texttt{main.py}. A su mismo nivel, existe una carpeta llamada \texttt{estadisitica\_analitica\_lib/}, la cual funciona como un paquete de Python (gracias a su archivo \texttt{\_\_init\_\_.py}) y contiene los cuatro módulos matemáticos: \texttt{tendencias.py}, \texttt{frecuencias.py}, \texttt{dispersion.py} y \texttt{forma.py}.
+
+\subsection{Ejecución del Programa Principal}
+El archivo \texttt{main.py} controla el programa mediante un bucle \texttt{while}. El proceso es el siguiente:
+\begin{enumerate}
+    \item El programa pregunta al usuario si desea procesar datos continuos (opción 'c') o discretos (opción 'd').
+    \item Si elige 'c', se ejecuta la función \texttt{continuos()}, y si elige 'd', se ejecuta \texttt{discretos()}.
+    \item Al terminar de mostrar los resultados, el programa pregunta si se desea salir (ingresando el número 1) o continuar (ingresando cualquier otro valor).
+    \item Si se elige continuar, el bucle reinicia el proceso.
+\end{enumerate}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=1.5cm]
+    \node (inicio) [proceso] {Inicio Bucle \texttt{while}};
+    \node (dec1) [decision, below of=inicio, yshift=-0.5cm] {¿Tipo?};
+    \node (cont) [proceso, left of=dec1, xshift=-1.5cm, yshift=-1.5cm] {Función \texttt{continuos()}};
+    \node (disc) [proceso, right of=dec1, xshift=1.5cm, yshift=-1.5cm] {Función \texttt{discretos()}};
+    \node (dec2) [decision, below of=dec1, yshift=-2.5cm] {¿Salir (1)?};
+    \node (fin) [proceso, below of=dec2, yshift=-0.5cm] {Fin del Programa};
+
+    \draw [flecha] (inicio) -- (dec1);
+    \draw [flecha] (dec1) -| node[anchor=south, xshift=0.5cm] {'c'} (cont);
+    \draw [flecha] (dec1) -| node[anchor=south, xshift=-0.5cm] {'d'} (disc);
+    \draw [flecha] (cont) |- (dec2);
+    \draw [flecha] (disc) |- (dec2);
+    \draw [flecha] (dec2) -- node[anchor=west] {Sí (1)} (fin);
+    \draw [flecha] (dec2.west) -- ++(-1.5,0) |- node[anchor=east, yshift=-2cm] {Otro (Continuar)} (inicio.west);
+\end{tikzpicture}
+\caption{Flujo de ejecución en \texttt{main.py}.}
+\end{figure}
+
+\subsection{Dependencia en las Funciones}
+El programa diferencia claramente entre ambos tipos de datos:
+\begin{itemize}
+    \item \textbf{Datos continuos (no agrupados):} Las funciones de este tipo (identificadas con el sufijo '2', como \texttt{mediaAritmetica2}, \texttt{var\_desvStandar2} o \texttt{momentoCrudo2}) son independientes 8, 10]. Reciben la lista de datos como único parámetro y hacen su cálculo directamente, sin requerir pasos previos de otros módulos 8, 10].
+    \item \textbf{Datos discretos (agrupados):} Estas funciones tienen una alta dependencia. Para calcular valores como \texttt{genCDM}, \texttt{desvCuartilica} o \texttt{momentoCentral}, es obligatorio que el módulo de frecuencias primero calcule las marcas de clase, frecuencias absolutas y acumuladas 8, 10]. Sin esos resultados previos, las demás fórmulas no pueden funcionar.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=1.5cm]
+    \node (funDisc) [proceso, fill=orange!20] {\texttt{discretos()}};
+    \node (funCont) [proceso, fill=orange!20, right of=funDisc, xshift=2.5cm] {\texttt{continuos()}};
+    
+    \node (frec) [modulo, below of=funDisc] {\texttt{frecuencias.py}};
+    
+    \node (tend) [modulo, below of=frec, xshift=2cm] {\texttt{tendencias.py}};
+    \node (disp) [modulo, below of=tend, yshift=0.5cm] {\texttt{dispersion.py}};
+    \node (form) [modulo, below of=disp, yshift=0.5cm] {\texttt{forma.py}};
+
+    \draw [flecha] (funDisc) -- (frec);
+    \draw [flecha] (frec) |- (tend);
+    \draw [flecha] (frec) |- (disp);
+    \draw [flecha] (frec) |- (form);
+    
+    \draw [flecha] (funCont) |- (tend);
+    \draw [flecha] (funCont) |- (disp);
+    \draw [flecha] (funCont) |- (form);
+\end{tikzpicture}
+\caption{Interacción entre funciones del \texttt{main} y la librería. \texttt{discretos} usa \texttt{frecuencias} como paso previo obligatorio.}
+\end{figure}
+
+\section{Resultados}
+El programa produce una tabla de resultados adaptativa en ambos casos. La función para datos continuos lee los datos y los procesa directamente con las funciones independientes. La función para datos discretos genera primero las tablas de frecuencias y luego alimenta las demás funciones dependientes, entregando los resultados correspondientes.
+
+% --- BLOQUE PARA IMÁGENES DE RESULTADOS ---
+% Se usa figure* para abarcar las dos columnas dado el ancho de la tabla en consola
+\begin{figure*}[htpb]
+    \centering
+    % Ajusta el nombre de la carpeta y del archivo a como lo tengas guardado
+    \includegraphics[width=0.75\textwidth]{imagenes/terminal_discretos.png} 
+    \caption{Ejecución en terminal mostrando la tabla de resultados para datos discretos.}
+    \label{fig:res_discretos}
+\end{figure*}
+
+\begin{figure*}[htpb]
+    \centering
+    % Ajusta el nombre de la carpeta y del archivo a como lo tengas guardado
+    \includegraphics[width=0.75\textwidth]{imagenes/terminal_continuos.png} 
+    \caption{Ejecución en terminal mostrando la tabla de resultados para datos continuos.}
+    \label{fig:res_continuos}
+\end{figure*}
+
+\begin{figure*}[htpb]
+    \centering
+    % Ajusta el nombre de la carpeta y del archivo a como lo tengas guardado
+    \includegraphics[width=0.75\textwidth]{imagenes/terminal_dcontinuos_2.png} 
+    \caption{Ejecución en terminal mostrando la continuacion de  tabla de resultados para datos continuos.}
+    \label{fig:res_continuos}
+\end{figure*}
+% ------------------------------------------
+
+\section{Conclusiones}
+Basado en el desarrollo del código, se concluye que:
+\begin{itemize}
+    \item El cálculo para datos continuos es más preciso porque usa los números exactos de la muestra en lugar de agruparlos 10].
+    \item Las funciones para datos continuos tienen una estructura más modular e independiente, facilitando su uso aislado 8, 10].
+    \item Trabajar con datos discretos es mucho más rápido cuando hay grandes volúmenes de datos. Al agruparlos, el programa procesa menos operaciones, siendo una opción mejor para el rendimiento computacional.
+    \item La decisión de usar datos agrupados o continuos depende del equilibrio que el usuario busque entre la precisión de los resultados, la separación del código y la velocidad del programa.
+\end{itemize}
+
+\end{document}

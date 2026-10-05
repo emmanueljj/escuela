@@ -1,0 +1,7 @@
+Sofia,20,Ingenieria Ambiental
+Miguel,22,Ingenieria Electrica
+Valeria,21,Ingenieria de Datos e Inteligencia Artificial
+Diego,23,Ingenieria Mecatronica
+Fernanda,20,Ingenieria Industrial
+Ricardo,22,Ingenieria de Datos e Inteligencia Artificial
+Laura,21,Ingenieria Quimica

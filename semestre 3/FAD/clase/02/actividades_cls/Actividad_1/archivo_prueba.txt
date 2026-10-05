@@ -1,0 +1,2 @@
+Archivo de prueba para explorar rutas con pathlib.
+Este archivo pertenece a la Actividad 1.

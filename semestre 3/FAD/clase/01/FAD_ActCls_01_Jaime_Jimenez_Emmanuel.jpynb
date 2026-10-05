@@ -1,0 +1,105 @@
+lote = []
+
+TOLERANCIA_PESO_MIN = 95.0
+TOLERANCIA_PESO_MAX = 105.0
+RESISTENCIA_MIN = 400.0
+VALOR_ESTANDAR = 100.0
+
+while True:
+    print("\n=== MENÚ DE AUDITORÍA DE PRODUCCIÓN ===")
+    print("1. Registrar nueva pieza inspeccionada")
+    print("2. Visualizar lote actual (al menos 5 registros)")
+    print("3. Analizar métricas y filtrar piezas aprobadas")
+    print("4. Generar reporte y salir")
+    
+    opcion = input("Seleccione una opción (1-4): ")
+
+    #opcion 1
+    if opcion == "1":
+        print("\n--- Registrar Nueva Pieza ---")
+        id_pieza = input("Ingrese el ID de la pieza: ")
+        try:
+            peso_gramos = float(input("Ingrese el peso en gramos: "))
+            resistencia_psi = float(input("Ingrese la resistencia en psi: "))
+        except ValueError:
+            print("[Error] Ingrese valores numéricos válidos para peso y resistencia.")
+            continue
+
+        if TOLERANCIA_PESO_MIN <= peso_gramos <= TOLERANCIA_PESO_MAX and resistencia_psi > RESISTENCIA_MIN:
+            estado_inspeccion = "Aprobado"
+        else:
+            estado_inspeccion = "Rechazado"
+
+        pieza = (id_pieza, peso_gramos, resistencia_psi, estado_inspeccion)
+        lote.append(pieza)
+        print(f"Pieza registrada exitosamente con estado: {estado_inspeccion}")
+
+    #opcion 2
+
+    elif opcion == "2":
+        if len(lote) < 5:
+            print(f"\n[Aviso] Se requieren al menos 5 registros para visualizar el lote. Actualmente hay {len(lote)}.")
+        else:
+            print("\n--- Lote Actual de Producción ---")
+            print(f"{'ID Pieza':<15} | {'Peso (g)':<10} | {'Resistencia (psi)':<18} | {'Estado':<12}")
+            print("-" * 61)
+            for pieza in lote:
+                print(f"{pieza[0]:<15} | {pieza[1]:<10.2f} | {pieza[2]:<18.2f} | {pieza[3]:<12}")
+
+    #opcion 3
+
+    elif opcion == "3":
+        if not lote:
+            print("\n[Aviso] No hay registros en el lote para analizar.")
+            continue
+
+        print("\n=== ANÁLISIS DE MÉTRICAS Y FILTRADO ===")
+        
+        print("\n[IDs de piezas aprobadas]")
+        aprobadas = [pieza[0] for pieza in lote if pieza[3] == "Aprobado"]
+        if aprobadas:
+            for id_p in aprobadas:
+                print(f"- {id_p}")
+        else:
+            print("No hay piezas aprobadas.")
+
+        print("\n[Desviaciones de peso respecto al estándar (100 g)]")
+        for pieza in lote:
+            desviacion = abs(pieza[1] - VALOR_ESTANDAR)
+            print(f"Pieza {pieza[0]}: Desviación de {desviacion:.2f} g")
+
+        print("\n[Pesos de las piezas rechazadas]")
+        rechazadas = [pieza for pieza in lote if pieza[3] == "Rechazado"]
+        if rechazadas:
+            for pieza in rechazadas:
+                print(f"Pieza {pieza[0]}: {pieza[1]} g")
+        else:
+            print("No hay piezas rechazadas.")
+
+    #opcion 4
+
+    elif opcion == "4":
+        print("\n=== REPORTE FINAL DE AUDITORÍA ===")
+        total_unidades = len(lote)
+        
+        if total_unidades == 0:
+            print("No se registraron unidades durante la sesión.")
+        else:
+            total_aprobadas = sum(1 for pieza in lote if pieza[3] == "Aprobado")
+            tasa_aprobacion = (total_aprobadas / total_unidades) * 100
+            peso_promedio = sum(pieza[1] for pieza in lote) / total_unidades
+            pesos = [pieza[1] for pieza in lote]
+            peso_min = min(pesos)
+            peso_max = max(pesos)
+            resistencia_max = max(pieza[2] for pieza in lote)
+
+            print(f"Total de unidades auditadas: {total_unidades}")
+            print(f"Tasa de aprobación: {tasa_aprobacion:.2f}%")
+            print(f"Peso Promedio: {peso_promedio:.2f} g")
+            print(f"Rango de Pesos (Min / Max): {peso_min:.2f} g / {peso_max:.2f} g")
+            print(f"Resistencia Máxima Registrada: {resistencia_max:.2f} psi")
+        
+        print("\nSaliendo del programa de auditoría. ¡Hasta luego!")
+        break
+    else:
+        print("\n[Error] Opción no válida. Por favor, seleccione un número entre 1 y 4.")

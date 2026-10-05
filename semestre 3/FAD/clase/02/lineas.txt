@@ -1,0 +1,5 @@
+Primera línea: programación en Python
+Segunda línea: análisis de datos
+Tercera línea: información eléctrica
+Cuarta línea: año, México y León
+Quinta línea: π, á, é, í, ó, ú, ñ

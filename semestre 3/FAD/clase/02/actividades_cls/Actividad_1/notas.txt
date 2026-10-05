@@ -1,0 +1,2 @@
+Nota 1: revisar Path.cwd().
+Nota 2: explorar glob().

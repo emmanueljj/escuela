@@ -1,0 +1,5 @@
+Juan,21,Ingenieria de Datos e Inteligencia Artificial
+Ana,20,Ingenieria Mecanica
+Luis,22,Ingenieria Electrica
+Mariana,21,Ingenieria de Datos e Inteligencia Artificial
+Carlos,23,Ingenieria Mecatronica

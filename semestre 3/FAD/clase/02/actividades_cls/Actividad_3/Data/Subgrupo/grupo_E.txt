@@ -1,0 +1,3 @@
+Gabriela,22,Ingenieria de Datos e Inteligencia Artificial
+Oscar,21,Ingenieria Electrica
+Patricia,23,Ingenieria Mecanica

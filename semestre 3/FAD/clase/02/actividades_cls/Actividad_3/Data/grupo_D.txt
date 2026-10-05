@@ -1,0 +1,6 @@
+Andrea,20,Ingenieria de Datos e Inteligencia Artificial
+Roberto,23,Ingenieria Mecatronica
+Elena,21,Ingenieria Electrica
+Pablo,22,Ingenieria Industrial
+Natalia,20,Ingenieria de Datos e Inteligencia Artificial
+Hector,24,Ingenieria Civil
