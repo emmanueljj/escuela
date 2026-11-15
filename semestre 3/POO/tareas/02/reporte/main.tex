@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[spanish, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{spanish}
+\usepackage{booktabs}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    {\Huge \textbf{Universidad de Guanajuato}}\\[0.5cm]
+    {\Large Licenciatura en Ingeniería de Datos e Inteligencia Artificial}\\[2cm]
+    
+    {\LARGE \textbf{Actividad 05}}\\[0.5cm]
+    {\Large Sistema de Gestión e Inventario Vehicular en C++}\\[2cm]
+    
+    {\Large \textbf{Materia:}}\\
+    {\large Programación Orientada a Objetos}\\[1.5cm]
+    
+    {\Large \textbf{Profesor:}}\\
+    {\large M.I. Verónica Hernández Ramírez}\\[1.5cm]
+    
+    {\Large \textbf{Alumno:}}\\
+    {\large Emmanuel Jaime Jiménez}\\[2cm]
+    
+    \vfill
+    
+    {\large Octubre de 2026}
+\end{titlepage}
+
+\section{Objetivo General}
+El objetivo de la práctica es diseñar e implementar un programa estructurado en C++ para la gestión del inventario vehicular de "Guanajuato Motors". La solución integra los pilares fundamentales de la Programación Orientada a Objetos: Abstracción, Encapsulamiento, Gestión Dinámica de Memoria, Constructor de Copia Profunda, Sobrecarga de Funciones y Operadores, así como Herencia y Polimorfismo.
+
+\section{Implementación de los Pilares de la POO}
+
+\subsection{Encapsulamiento y Gestión Dinámica de Memoria}
+Se definió la clase base \textbf{Vehiculo} encapsulando los atributos de \textit{marca}, \textit{año de fabricación} y \textit{precio base} bajo el modificador de acceso \texttt{private}, permitiendo a las clases derivadas acceder a ellos mientras se ocultan al exterior. El atributo de la marca se gestionó mediante reserva dinámica de memoria (\texttt{new char[]}) en el Heap. Se implementaron métodos \textit{getters} y \textit{setters} robustos, incluyendo una validación estricta para asegurar que el precio base introducido sea siempre mayor a cero.
+
+\subsection{Regla de los Tres y Copia Profunda}
+Para evitar fugas de memoria y accesos cruzados al momento de duplicar vehículos, se implementó la llamada "Regla de los Tres":
+\begin{itemize}
+    \item \textbf{Destructor:} Libera la memoria dinámica reservada para la marca utilizando \texttt{delete[]}.
+    \item \textbf{Constructor de copia profunda (Deep Copy):} Asigna un nuevo bloque de memoria en el Heap equivalente al tamaño de la cadena original y realiza la copia del contenido mediante \texttt{strcpy}, garantizando que el objeto copiado tenga una dirección de memoria independiente.
+\end{itemize}
+
+\subsection{Sobrecarga de Métodos y Operadores}
+Se sobrecargó el método \texttt{aplicarDescuento} para manejar dos comportamientos: uno que procesa un porcentaje de reducción y otro que resta un monto fijo condicionado por un valor booleano. Adicionalmente, se sobrecargaron los siguientes operadores:
+\begin{itemize}
+    \item \textbf{Operador \texttt{+}:} Suma escalar de los precios base de dos vehículos.
+    \item \textbf{Operador \texttt{==}:} Evalúa y retorna verdadero si dos vehículos coinciden en año y precio.
+    \item \textbf{Operador \texttt{<<}:} Declarado como función amiga (\texttt{friend}), formatea e imprime la representación textual del objeto hacia el flujo de salida.
+\end{itemize}
+
+\subsection{Herencia y Polimorfismo}
+A partir de la clase base \texttt{Vehiculo}, se crearon dos clases derivadas: \textbf{Automovil} (con el atributo \textit{numPuertas}) y \textbf{Motocicleta} (con el atributo \textit{cilindradaCC}). Ambas clases aplican el polimorfismo al sobrescribir el método virtual \texttt{calcularPrecioFinal()}: el automóvil agrega un 10\% de impuesto automáticamente, mientras que la motocicleta aplica un recargo del 15\% exclusivamente si su cilindrada supera los 500 cc.
+
+\section{Resultados y Escenarios de Prueba}
+
+A continuación, se presentan las capturas de ejecución por consola que demuestran el funcionamiento correcto del programa ante cada uno de los escenarios requeridos.
+
+\subsection{Escenario 1: Construcción y Copia Profunda}
+Se instanció un objeto \texttt{auto1} (marca Toyota, \$120,000) y se creó \texttt{autoCopia} a partir del primero, invocando el constructor de copia explícito. Ambos muestran exactamente los mismos datos en la consola, operando de manera estable y confirmando que la copia profunda previene la corrupción de memoria al finalizar el programa (como se observa con los múltiples llamados exitosos al destructor).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{1.png} 
+    \caption{Ejecución del Escenario 1: Construcción y Copia Profunda.}
+\end{figure}
+
+\subsection{Escenario 2: Cálculo Polimórfico de Precios}
+Al iterar sobre un arreglo de punteros a la clase base (\texttt{Vehiculo*}), el sistema invoca dinámicamente el método sobrescrito correspondiente. El automóvil Ford recibe el 10\% de impuesto (\$77,000), la motocicleta Zuzuki (600 cc) recibe el 15\% de recargo (\$28,749), y la motocicleta Vento (150 cc) mantiene su precio base intacto de \$30,500.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{2.png} 
+    \caption{Ejecución del Escenario 2 mostrando polimorfismo.}
+\end{figure}
+
+\subsection{Escenario 3: Aplicación de Descuentos}
+Se probó la sobrecarga del método \texttt{aplicarDescuento} con un automóvil BYD. El primer descuento redujo porcentualmente el precio inicial de \$180,000 a \$162,000, y la segunda llamada restó un monto fijo de \$5,000 tras comprobar que existía saldo suficiente, quedando el precio en \$157,000.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.png} 
+    \caption{Ejecución del Escenario 3 con los métodos sobrecargados.}
+\end{figure}
+
+\subsection{Escenario 4: Evaluación de Operadores}
+Se validó la sobrecarga de operadores. El operador de suma logró consolidar correctamente los precios base de un Mazda y una motocicleta Suzuki, sumando \$220,000. El operador lógico (\texttt{==}) comprobó la similitud de datos entre el Mazda y un Honda, identificando exitosamente que son distintos. Finalmente, se evidencia en consola la correcta destrucción de los 9 objetos creados a lo largo del programa, liberando la memoria dinámica sin fugas.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{4.png} 
+    \caption{Ejecución del Escenario 4 evaluando operadores.}
+\end{figure}
+
+\section{Conclusión}
+La reestructuración del sistema bajo el paradigma orientado a objetos, utilizando C++, corrigió satisfactoriamente los problemas de fugas de memoria reportados por "Guanajuato Motors". El uso de polimorfismo facilitó un manejo estandarizado pero flexible del inventario, y la implementación de la regla de los tres brindó seguridad en la gestión dinámica del Heap.
+
+\end{document}

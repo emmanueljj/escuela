@@ -1,0 +1,697 @@
+1. ¿Qué atributo de un arreglo NumPy permite conocer su tamaño total (número total de elementos)?
+
+(1 Punto)
+
+shape
+
+ndim
+
+size
+
+itemsize
+
+
+
+2. ¿Cuál función de NumPy se utiliza para crear un arreglo unidimensional con una secuencia de números espaciados uniformemente en un intervalo dado?
+
+(1 Punto)
+
+np.linspace()
+
+np.arange()
+
+np.ones()
+
+np.empty()
+
+
+
+3. ¿Qué ocurre geométricamente al aplicar `np.vstack()` a dos vectores de 10 elementos cada uno?
+
+(1 Punto)
+
+Se obtiene una matriz de forma (2, 10).
+
+Se obtiene una matriz de forma (10, 2).
+
+Se aplana todo a un vector de 20 elementos.
+
+Se genera un error de dimensión.
+
+
+
+4. En la indexación de NumPy, ¿qué representa el índice `-1` cuando se usa en un segmento (*slicing*)?
+
+(1 Punto)
+
+El inicio del arreglo.
+
+El último elemento o el final del eje.
+
+Un valor nulo o faltante.
+
+Un error de desbordamiento.
+
+
+
+5. ¿Cuál es el comportamiento de `np.genfromtxt()` cuando encuentra un archivo que contiene valores faltantes y no se especifica el parámetro `filling_values`?
+
+(1 Punto)
+
+Detiene la ejecución lanzando un ValueError crítico.
+
+Asigna automáticamente un cero a cada hueco faltante.
+
+Rellena los espacios vacíos con valores `NaN` de forma predeterminada.
+
+Convierte toda la columna en texto plano.
+
+
+
+6. ¿Qué función de NumPy se utiliza para cambiar la forma (*shape*) de un arreglo sin modificar los datos subyacentes en la memoria?
+
+(1 Punto)
+
+np.resize()
+
+np.reshape()
+
+np.ravel()
+
+np.transpose()
+
+
+
+7. Al realizar operaciones con broadcasting, ¿en qué dirección se empiezan a comparar las dimensiones de los arreglos involucrados?
+
+(1 Punto)
+
+Desde la izquierda.
+
+Desde la derecha.
+
+Desde el eje central.
+
+Desde el tamaño más pequeño.
+
+
+
+8. ¿Qué método devuelve una vista plana de un arreglo multidimensional, realizando una copia solo si es estrictamente necesario?
+
+(1 Punto)
+
+flatten()
+
+ravel()
+
+squeeze()
+
+reshape()
+
+
+
+9. ¿Qué método o función se emplea para calcular la varianza muestral utilizando el divisor $N-1$ (grados de libertad)?
+
+(1 Punto)
+
+np.var(arr, ddof=1)
+
+np.std(arr, sample=True)
+
+np.mean(arr, libertad=1)
+
+np.var(arr, sample=True)
+
+
+
+10. Si tenemos una matriz de datos climáticos y queremos saber si *absolutamente todas* las temperaturas son mayores a cero, ¿qué función debemos usar?
+
+(1 Punto)
+
+np.any()
+
+np.all()
+
+np.count_nonzero()
+
+np.where()
+
+
+
+11. ¿Qué característica principal define a las funciones universales (*ufuncs*) en NumPy?
+
+(1 Punto)
+
+Están implementadas en código de bajo nivel (C) para procesar datos elemento a elemento sin bucles en Python.
+
+Están diseñadas exclusivamente para trabajar con bases de datos relacionales en SQL.
+
+Requieren obligatoriamente el uso de hilos concurrentes para funcionar.
+
+Solo aceptan arreglos de tipo entero de 8 bits.
+
+
+
+12. ¿Qué instrucción permite exportar una matriz NumPy a un archivo de texto plano separado por comas, especificando una precisión decimal de 2 cifras?
+
+(1 Punto)
+
+np.savetxt("out.csv", arr, delimiter=",", fmt="%.2f")
+
+np.export_csv("out.csv", arr, decimals=2)
+
+np.save("out.csv", arr, format="csv", precision=2)
+
+np.genfromtxt("out.csv", arr, delimiter=",", fmt="%.2f")
+
+
+
+13. ¿Cuál es el propósito del parámetro `keepdims=True` en las operaciones de reducción (como `np.sum` o `np.mean`)?
+
+(1 Punto)
+
+Mantener los ejes reducidos con tamaño 1 para facilitar futuras operaciones de broadcasting.
+
+Evitar que la memoria RAM se sature con datos temporales.
+
+Convertir todos los valores flotantes a enteros.
+
+Forzar el uso de librerías externas de optimización.
+
+
+
+14. En Visión por Computadora con OpenCV y NumPy, ¿cuál es el orden nativo de los canales de color en una imagen cargada con `cv2.imread()`?
+
+(1 Punto)
+
+RGB
+
+BGR
+
+CMYK
+
+Grayscale
+
+
+
+15. ¿Qué sucede si intentas aplicar la operación `arr.astype(np.int32)` sobre un arreglo de números flotantes?
+
+(1 Punto)
+
+Se trunca la parte decimal de cada elemento y se devuelve un nuevo arreglo con el tipo especificado.
+
+Se redondea matemáticamente cada valor al entero más cercano de manera automática.
+
+Se genera un error por incompatibilidad de tipos.
+
+Se sobrescribe el arreglo original en memoria sin crear copias.
+
+
+
+16. ¿Qué función se utiliza para encontrar los índices de los valores máximos en un arreglo a lo largo de un eje específico?
+
+(1 Punto)
+
+np.max()
+
+np.argmax()
+
+np.maximum()
+
+np.find_max()
+
+
+
+17. ¿Cómo se comporta una máscara booleana cuando se combina con la función `np.sum()` para cuantificar elementos?
+
+(1 Punto)
+
+Suma los valores de la máscara interpretando `True` como 1 y `False` como 0.
+
+Cuenta cuántos ceros hay en la estructura.
+
+Calcula el promedio ponderado de las condiciones.
+
+Devuelve una nueva matriz con los elementos filtrados.
+
+
+
+18. ¿Qué método de `pathlib.Path` se utiliza para verificar específicamente si una ruta corresponde a un directorio (carpeta) existente?
+
+(1 Punto)
+
+Path.exists()
+
+Path.is_file()
+
+Path.is_dir()
+
+Path.is_path()
+
+
+
+19. ¿Qué operación realiza el método `np.ufunc.outer(a, b)` entre dos arreglos?
+
+(1 Punto)
+
+Calcula el producto o la operación sobre todos los pares posibles de elementos entre ambos arreglos.
+
+Suma los elementos de ambos arreglos de forma secuencial.
+
+Calcula la norma vectorial de la combinación.
+
+Fusiona ambos arreglos en una sola dimensión.
+
+
+
+20. ¿Qué representa el segundo eje (`axis=1`) en una matriz bidimensional convencional de filas y columnas?
+
+(1 Punto)
+
+Las filas.
+
+Las columnas.
+
+La profundidad o canales.
+
+El número total de dimensiones.
+
+
+
+21. ¿Cuál es la principal ventaja de utilizar archivos con extensión `.npy` mediante `np.save()` en lugar de `.csv`?
+
+(1 Punto)
+
+Permiten preservar exactamente la estructura de memoria, forma (*shape*) y tipo de dato (*dtype*) de forma binaria y eficiente.
+
+Son legibles directamente por cualquier procesador de textos como Notepad o Word.
+
+Comprimen el archivo en formato ZIP de manera automática.
+
+Ocupan más espacio en disco pero son editables a mano.
+
+
+
+22. Si un arreglo tiene la forma `(5, 4, 3)`, ¿cuántas dimensiones (`ndim`) posee?
+
+(1 Punto)
+
+3
+
+12
+
+60
+
+120
+
+
+
+23. ¿Qué función permite realizar un conteo eficiente de frecuencias cuando los datos son enteros no negativos (como categorías o clases)?
+
+(1 Punto)
+
+np.unique()
+
+np.bincount()
+
+np.count_nonzero()
+
+np.histogram()
+
+
+
+24. ¿Qué ocurre si intentas realizar una operación aritmética binaria (como sumar dos matrices) cuyas formas son completamente incompatibles según el broadcasting?
+
+(1 Punto)
+
+NumPy rellena con ceros los espacios faltantes de forma automática.
+
+Se lanza una excepción del tipo `ValueError`.
+
+Se ignora la operación y se devuelve el primer arreglo.
+
+Se convierten los arreglos en listas de Python.
+
+
+
+25. ¿Cuál es el resultado de evaluar `np.isnan(np.nan)` en NumPy?
+
+(1 Punto)
+
+False
+
+True
+
+0.0
+
+NaN
+
+
+
+26. ¿Qué función segura permite calcular la suma de un arreglo que contiene valores `np.nan`, ignorándolos para evitar corromper el resultado?
+
+(1 Punto)
+
+np.sum()
+
+np.nansum()
+
+np.safe_sum()
+
+np.clean_sum()
+
+
+
+27. Al utilizar el "slicing" con un *stride* negativo (por ejemplo, `arr[:, ::-1]`), ¿qué efecto principal se produce en la matriz o imagen?
+
+(1 Punto)
+
+Se invierte el orden de los elementos a lo largo de ese eje (creando un reflejo especular).
+
+Se eliminan todos los elementos impares.
+
+Se multiplican los valores por -1.
+
+Se rota la matriz 90 grados.
+
+
+
+28. ¿Qué función se utiliza para comprobar si todos los valores de un arreglo son números finitos (excluyendo `nan` e infinitos)?
+
+(1 Punto)
+
+np.isfinite()
+
+np.isinf()
+
+np.isnan()
+
+np.isreal()
+
+
+
+29. ¿Qué módulo o librería nativa moderna de Python se recomienda para la gestión segura de rutas de archivos antes de leerlas con NumPy?
+
+(1 Punto)
+
+os.path
+
+pathlib
+
+sys
+
+glob
+
+
+
+30. ¿Qué función devuelve una copia del arreglo aplanada a una sola dimensión, sin importar su forma original?
+
+(1 Punto)
+
+np.ravel()
+
+np.flatten()
+
+np.squeeze()
+
+np.expand_dims()
+
+
+
+31. ¿Qué función se utiliza para aislar un subconjunto de columnas específicas durante la lectura con `np.loadtxt()`?
+
+(1 Punto)
+
+usecols
+
+skiprows
+
+delimiter
+
+dtype
+
+
+
+32. ¿Cómo se denomina el proceso de rellenar o expandir lógicamente las dimensiones de un arreglo menor para que coincida con uno mayor en una operación binaria?
+
+(1 Punto)
+
+Vectorización
+
+Broadcasting
+
+Slicing
+
+Indexación booleana
+
+
+
+33. ¿Qué función de NumPy se emplea para calcular el producto acumulativo a lo largo de un arreglo?
+
+(1 Punto)
+
+np.multiply.reduce()
+
+np.multiply.accumulate()
+
+np.prod.accumulate()
+
+np.cumprod()
+
+
+
+34. ¿Qué diferencia fundamental existe entre `np.mean()` y `np.median()` ante la presencia de valores atípicos (*outliers*) extremos?
+
+(1 Punto)
+
+`np.median()` es altamente resistente a los valores atípicos, mientras que `np.mean()` se distorsiona significativamente.
+
+`np.mean()` ignora los outliers automáticamente, mientras que `np.median()` los multiplica por dos.
+
+No existe ninguna diferencia matemática entre ambas funciones.
+
+`np.median()` solo funciona con números enteros.
+
+
+
+35. ¿Qué expresión permite contar exactamente cuántos elementos de un arreglo bidimensional son ceros?
+
+(1 Punto)
+
+np.count_nonzero(arr == 0)
+
+np.sum(arr != 0)
+
+np.isnan(arr).sum()
+
+np.unique(arr, return_counts=True)
+
+
+
+36. ¿Qué función permite obtener tanto los valores únicos de un arreglo como sus respectivas frecuencias de aparición?
+
+(1 Punto)
+
+np.unique(arr, return_counts=True)
+
+np.bincount(arr, counts=True)
+
+np.frequencies(arr)
+
+np.groupby(arr)
+
+
+
+37. ¿Qué parámetro de la función `np.genfromtxt()` se utiliza para indicar que la primera fila del archivo contiene los nombres de las variables (columnas)?
+
+(1 Punto)
+
+header=True
+
+names=True
+
+skip_header=1
+
+usecols=0
+
+
+
+38. ¿Cuál es el resultado de aplicar `np.sum(A, axis=0)` a una matriz bidimensional `A` de forma `(3, 3)`?
+
+(1 Punto)
+
+Un escalar con la suma total de toda la matriz.
+
+Un vector de forma `(3,)` que contiene la suma de cada columna.
+
+Un vector de forma `(3,)` que contiene la suma de cada fila.
+
+Una matriz transpuesta de forma `(3, 3)`.
+
+
+
+39. ¿Qué parámetro de `np.savetxt()` evita que NumPy anteponga el símbolo numeral (`#`) por defecto al incluir una línea de encabezado?
+
+(1 Punto)
+
+comments=""
+
+no_hash=True
+
+prefix=""
+
+clean_header=True
+
+
+
+40. ¿Qué valor toma por defecto el parámetro `ddof` (grados de libertad) en las funciones `np.std()` y `np.var()` de NumPy?
+
+(1 Punto)
+
+0 (cálculo poblacional con divisor $N$)
+
+1 (cálculo muestral con divisor $N-1$)
+
+2
+
+El tamaño total del arreglo
+
+
+
+41. ¿Qué operación realiza el comando `img[img > 200] = 255` sobre una matriz de imagen?
+
+(1 Punto)
+
+Aplica un umbral (*thresholding*), convirtiendo todos los píxeles con intensidad mayor a 200 en blanco puro (255).
+
+Oscurece toda la imagen reduciendo su brillo a la mitad.
+
+Aplica un filtro de convolución gaussiana.
+
+Invierte los colores de la imagen.
+
+
+
+42. ¿Qué ocurre si se omite el parámetro `axis` al aplicar la función `np.unique()` sobre una matriz bidimensional?
+
+(1 Punto)
+
+Se devuelven los valores únicos de cada columna por separado.
+
+Se aplana la matriz a un vector unidimensional y luego se extraen los valores únicos ordenados.
+
+Se genera un error indicando que falta el eje.
+
+Se eliminan todas las filas duplicadas.
+
+
+
+43. ¿Qué utilidad tiene el método `np.ufunc.accumulate()`?
+
+(1 Punto)
+
+Devuelve un arreglo con todos los resultados parciales acumulados de aplicar la operación de forma sucesiva.
+
+Reduce toda la estructura a un único valor escalar final.
+
+Calcula la suma total de los elementos omitiendo los valores nulos.
+
+Permite multiplicar matrices bidimensionales.
+
+
+
+44. ¿Qué sucede al intentar cambiar la forma de un arreglo usando `.reshape()` si el nuevo tamaño total no coincide con el número de elementos originales?
+
+(1 Punto)
+
+NumPy trunca o rellena con ceros automáticamente para ajustar el tamaño.
+
+Se produce una excepción del tipo `ValueError`.
+
+Se crea un arreglo vacío de respaldo.
+
+Se convierte el arreglo en una lista de Python.
+
+
+
+45. ¿Qué función se emplea para calcular la raíz cuadrada de cada elemento de un arreglo de forma vectorizada?
+
+(1 Punto)
+
+np.sqrt()
+
+np.root()
+
+np.power(0.5)
+
+np.square()
+
+
+
+46. ¿Qué significa la notación `-1` utilizada en métodos como `arr.reshape(-1, 3)`?
+
+(1 Punto)
+
+Indica que NumPy debe calcular e inferir automáticamente la dimensión de ese eje basándose en el tamaño total del arreglo.
+
+Elimina la última dimensión del arreglo.
+
+Invierte el sentido del almacenamiento en memoria.
+
+Indica un valor nulo.
+
+
+
+47. ¿Qué función evalúa si al menos un elemento de una condición booleana es verdadero?
+
+(1 Punto)
+
+np.all()
+
+np.any()
+
+np.sum()
+
+np.max()
+
+
+
+48. ¿Cuál es el propósito de utilizar arreglos de NumPy en lugar de listas anidadas de Python para procesamiento numérico masivo?
+
+(1 Punto)
+
+Mayor velocidad de ejecución gracias al almacenamiento contiguo en memoria y la vectorización en C.
+
+Permiten almacenar tipos de datos heterogéneos ilimitados (como texto y enteros mezclados) sin restricciones.
+
+Ocupan significativamente más memoria RAM pero son más fáciles de depurar.
+
+Las listas nativas de Python no permiten almacenar números decimales.
+
+
+
+49. Si se tiene una matriz de imágenes con forma `(1080, 1920, 3)`, ¿qué expresión recorta o selecciona únicamente el canal de color azul (índice 0)?
+
+(1 Punto)
+
+img[:, :, 0]
+
+img[0, :, :]
+
+img[:, 0, :]
+
+img[1080, 1920, 0]
+
+
+
+50. ¿Qué función se utiliza para leer archivos de texto delimitados con datos numéricos regulares y estructurados en filas y columnas?
+
+(1 Punto)
+
+np.loadtxt()
+
+np.genfromtxt()
+
+np.read_text()
+
+np.load_csv()

@@ -1,0 +1,80 @@
+\documentclass[10pt, a4paper]{article}
+\usepackage[a4paper, margin=1.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+\begin{document}
+
+\begin{center}
+    {\large \textbf{UNIVERSIDAD DE GUANAJUATO (DICIS)}}\\[0.1cm]
+    {\normalsize 5 de octubre de 2026}\\[0.3cm]
+    {\Large \textbf{Tarea 2: Distribuciones empíricas y generación de muestras en R}}\\[0.2cm]
+    {\normalsize \textbf{EMMANUEL JAIME JIMÉNEZ}}
+\end{center}
+\vspace{0.4cm}
+
+\section*{Parte 1. Distribución de una variable discreta}
+
+\textbf{1. Soporte, PMF y CDF:} (Se muestran los primeros valores)
+\begin{center}
+    \begin{tabular}{ccc}
+        \toprule
+        \textbf{Soporte (g)} & \textbf{PMF} & \textbf{CDF} \\
+        \midrule
+        2750 & 0.0090 & 0.0090 \\
+        3000 & 0.0389 & 0.0479 \\
+        3250 & 0.0958 & 0.1437 \\
+        3500 & 0.1407 & 0.2844 \\
+        3750 & 0.1317 & 0.4162 \\
+        ... & ... & ... \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\textbf{2. Comprobación:} La PMF suma 1.0 y la CDF finaliza en 1.0.\\
+\textbf{3. Probabilidad:} $P(3500 \leq X \leq 4500) \approx 0.5479$ (54.8\%).\\
+\textbf{4. Momentos:} Valor Esperado $= 4215.57$ g. Varianza $= 645521.1$.\\
+\textbf{Interpretación:} El valor esperado coincide con la media porque la PMF representa el peso proporcional de cada valor. Multiplicar cada masa por su probabilidad y sumar es idéntico a sumar las observaciones y dividir entre el total.
+
+\begin{center}
+    \textbf{5. Gráfica PMF:}\\
+    \vspace{0.2cm}
+    \includegraphics[width=0.55\textwidth]{im1.png}
+\end{center}
+
+\vspace{0.5cm}
+
+\section*{Parte 2. Representación de una variable continua}
+
+\textbf{1. Probabilidad:} $P(3800 \leq X \leq 4200) = 0.2192$ (21.92\%).\\
+\textbf{2. Momentos poblacionales:} Media $= 4201.75$ g. Varianza $= 638292.1$.\\
+\textbf{3. Normalización [0,1]:} Al transformar la variable y los límites al intervalo [0,1], la probabilidad se mantiene exactamente en $0.2192$.\\
+\textbf{Interpretación:} La normalización modifica únicamente la escala acotando los datos, pero preserva distancias relativas. En el histograma, el eje Y representa densidad; el área total suma 1, haciendo que el área de cada barra corresponda a la probabilidad de ese intervalo.
+
+\begin{center}
+    \textbf{4. Histograma normalizado:}\\
+    \vspace{0.2cm}
+    \includegraphics[width=0.55\textwidth]{im2.png}
+\end{center}
+
+\vspace{0.5cm}
+
+\section*{Parte 3 y 4. Funciones empíricas y Generación}
+
+\textbf{P.3.2. Evaluación:} $F\_poblacion(4000) = 0.4444$ y $Fn(4000) = 0.4666$.\\
+\textbf{P.3.3. Interpretación:} Difieren debido al error de muestreo aleatorio al estimar con solo 60 elementos.\\
+\textbf{P.4.1. Comprobación:} El 100\% de los 100 valores generados pertenece al conjunto original.\\
+\textbf{P.4.2. Medias:} Media poblacional $= 4201.75$ g vs. Media de muestra generada $\approx 4189.50$ g.\\
+\textbf{Interpretación (Parte 4):} Generar una muestra desde la ECDF con transformada inversa extrae valores de la función escalonada mediante probabilidades uniformes. No produce información nueva; solo remuestrea valores existentes.
+
+\begin{center}
+    \textbf{Gráfica conjunta (CDF y ECDFs):}\\
+    \includegraphics[width=0.5\textwidth]{im3.png}
+\end{center}
+
+\end{document}

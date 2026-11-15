@@ -1,0 +1,10 @@
+setup.py
+estadistica_analitica_lib/__init__.py
+estadistica_analitica_lib/dispersion.py
+estadistica_analitica_lib/forma.py
+estadistica_analitica_lib/frecuencias.py
+estadistica_analitica_lib/tendencias.py
+estadistica_analitica_lib.egg-info/PKG-INFO
+estadistica_analitica_lib.egg-info/SOURCES.txt
+estadistica_analitica_lib.egg-info/dependency_links.txt
+estadistica_analitica_lib.egg-info/top_level.txt

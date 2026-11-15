@@ -1,0 +1,102 @@
+Variable
+	
+
+Descripción
+
+Fecha
+	
+
+Fecha y hora de la medición
+
+Equipo
+	
+
+Identificador del equipo
+
+Temperatura
+	
+
+Temperatura registrada
+
+Presion
+	
+
+Presión registrada
+
+Produccion
+	
+
+Unidades producidas
+
+Estado
+	
+
+Condición operativa del equipo
+
+
+Se solicita desarrollar un programa en Python que realice las siguientes operaciones:
+
+Operación 1. Importación e inspección del conjunto de datos
+
+Importe el archivo CSV en un DataFrame denominado df y realice las siguientes acciones:
+
+    Muestre los 10 primeros y los 10 últimos registros.
+
+    Determine el número de filas, columnas y elementos totales del DataFrame.
+
+    Identifique los nombres y los tipos de datos de las columnas.
+
+    Determine si existen registros con valores faltantes.
+
+    Obtenga un resumen estadístico de las variables numéricas utilizando describe().
+
+Operación 2. Selección y filtrado de mediciones
+
+Obtenga los siguientes subconjuntos:
+
+    Todas las mediciones correspondientes a los equipos M02 y M05.
+
+    Los registros en los que la temperatura sea superior a 75 y la presión, superior a 25.
+
+    Las mediciones con temperaturas comprendidas entre 65 y 70, incluidos ambos límites.
+
+    Los registros correspondientes a los primeros tres días de medición.
+
+    Las primeras 15 observaciones, considerando únicamente las columnas Fecha, Equipo y Temperatura.
+
+
+Operación 3. Ordenamiento, clasificación y exportación
+
+A partir del DataFrame original, realice las siguientes operaciones:
+
+    Ordene las mediciones de mayor a menor temperatura.
+
+    Identifique los 10 registros con las temperaturas más altas, incluyendo el equipo y la fecha de cada uno.
+
+    Determine cuántos registros pertenecen a cada categoría de la variable Estado, utilizando value_counts().
+
+    Cree una nueva columna llamada Estado_Termico, utilizando las siguientes condiciones:
+
+Temperatura
+	
+
+Estado térmico
+
+T \leq 70\)
+	
+
+Normal
+
+\(70 < T \leq 80\)
+	
+
+Alerta
+
+\(T > 80\)
+	
+
+Crítico
+
+    Ordene los registros por Estado_Termico Y posteriormente por temperatura descendente.
+
+    Exporte los resultados a un archivo denominado mediciones_procesadas.csv, sin incluir el índice numérico de Pandas.

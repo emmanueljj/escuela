@@ -1,0 +1,6 @@
+Directorio de trabajo rutaActual: /home/emmanuel/Escritorio/escuela/semestre 3/FAD/practicas/proyecto_estadistica_python
+Nombre del archivo: predictive_maintenance_dataset.csv
+Extensión: .csv
+Nombre sin extensión: predictive_maintenance_dataset
+Directorio padre: /home/emmanuel/Escritorio/escuela/semestre 3/FAD/practicas/proyecto_estadistica_python/datos
+Ruta construida: /home/emmanuel/Escritorio/escuela/semestre 3/FAD/practicas/proyecto_estadistica_python/datos/predictive_maintenance_dataset.csv
